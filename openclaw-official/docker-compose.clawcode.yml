@@ -1,0 +1,25 @@
+services:
+  clawcode-worker:
+    build:
+      context: ../clawcode-worker
+      dockerfile: Dockerfile
+    image: clawcode-worker:latest
+    container_name: clawcode-worker
+    restart: unless-stopped
+    env_file:
+      - .env.experiment
+    environment:
+      CLAWCODE_PRIMARY_MODEL: qwen/qwen3.6-plus:free
+      CLAWCODE_FALLBACK_MODELS: qwen/qwen3-coder:free,stepfun/step-3.5-flash:free
+    volumes:
+      - ../CLAWCODEWORK:/work
+      - clawcode-home:/home/clawcode
+    healthcheck:
+      test: ["CMD", "claw", "--help"]
+      interval: 60s
+      timeout: 15s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  clawcode-home:

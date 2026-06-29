@@ -1,0 +1,64 @@
+services:
+  openclaw:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: openclaw-fleet:latest
+    container_name: openclaw-main
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - .env
+    environment:
+      HOME: /home/node
+      TERM: xterm-256color
+      TZ: UTC
+    volumes:
+      - ./config:/home/node/.openclaw
+      - ./workspace:/home/node/.openclaw/workspace
+      - ./workspaces:/home/node/.openclaw/workspaces
+      - ../PROJECTBIZ:/home/node/.openclaw/PROJECTBIZ
+      - /var/run/docker.sock:/var/run/docker.sock
+    group_add:
+      - "137"
+    init: true
+    command:
+      [
+        "node",
+        "openclaw.mjs",
+        "gateway",
+        "--port", "18789",
+        "--allow-unconfigured",
+      ]
+
+  openclaw-experiment:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: openclaw-fleet:latest
+    container_name: openclaw-experiment
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - .env.experiment
+    environment:
+      HOME: /home/node
+      TERM: xterm-256color
+      TZ: UTC
+    volumes:
+      - ./config-experiment:/home/node/.openclaw
+      - ./workspace-experiment:/home/node/.openclaw/workspace
+      - ./workspaces-experiment:/home/node/.openclaw/workspaces
+      - ../PROJECTBIZ:/home/node/.openclaw/PROJECTBIZ
+      - /var/run/docker.sock:/var/run/docker.sock
+    group_add:
+      - "137"
+    init: true
+    command:
+      [
+        "node",
+        "openclaw.mjs",
+        "gateway",
+        "--port", "18790",
+        "--allow-unconfigured",
+      ]

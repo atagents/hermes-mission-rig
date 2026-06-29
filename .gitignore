@@ -1,0 +1,43 @@
+# Secrets and credentials
+.env
+.env.local
+.env.*
+!.env.example
+
+# OpenClaw runtime volumes — keep ONLY openclaw.json; ignore ALL other runtime
+# state (per-agent auth + model/plugin catalogs, memory/state/flows SQLite DBs,
+# sessions, logs, creds, tokens). Machine state, not source, and may hold data.
+openclaw-official/config/*
+!openclaw-official/config/openclaw.json
+openclaw-official/config-experiment/*
+!openclaw-official/config-experiment/openclaw.json
+
+# Belt-and-suspenders: never commit credential/auth material anywhere in the tree
+**/auth.json
+**/codex-home/
+**/credentials/
+**/*.token
+**/.openclaw/
+
+# OpenClaw runtime worker volumes (machine state, not this repo's source)
+openclaw-official/workspace/
+openclaw-official/workspaces/
+openclaw-official/workspace-experiment/
+openclaw-official/workspaces-experiment/
+
+# Node
+node_modules/
+dist/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

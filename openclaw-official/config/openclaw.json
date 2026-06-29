@@ -1,0 +1,410 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.6.8",
+    "lastTouchedAt": "2026-06-19T12:56:57.479Z"
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "openrouter/qwen/qwen3-next-80b-a3b-instruct:free",
+        "fallbacks": [
+          "openrouter/meta-llama/llama-3.3-70b-instruct:free",
+          "openrouter/qwen/qwen3-coder:free",
+          "openrouter/google/gemma-3-27b-it:free"
+        ]
+      },
+      "thinkingDefault": "minimal",
+      "bootstrapMaxChars": 25000,
+      "bootstrapTotalMaxChars": 60000,
+      "models": {
+        "nvidia/nemotron-3-super-120b-a12b:free": {},
+        "qwen-portal/qwen3-coder:free": {},
+        "qwen-portal/qwen3-next-80b-a3b-instruct:free": {},
+        "openrouter/nvidia/nemotron-3-super-120b-a12b:free": {},
+        "openrouter/qwen/qwen3-coder:free": {},
+        "openrouter/qwen/qwen3-next-80b-a3b-instruct:free": {},
+        "openrouter/google/gemma-3-27b-it:free": {},
+        "openrouter/meta-llama/llama-3.3-70b-instruct:free": {},
+        "openrouter/google/gemini-3-flash-preview": {},
+        "openrouter/google/gemini-3.1-pro-preview": {},
+        "openrouter/openai/gpt-5.4-mini": {},
+        "openrouter/openai/gpt-5.4": {},
+        "openrouter/openai/gpt-5.4-pro": {},
+        "openrouter/anthropic/claude-sonnet-4.5": {},
+        "openrouter/anthropic/claude-opus-4.6": {},
+        "openrouter/minimax/minimax-m2.7": {},
+        "deepseek/deepseek-v4-flash": {},
+        "deepseek/deepseek-v4-pro": {}
+      },
+      "subagents": {
+        "maxConcurrent": 8,
+        "maxSpawnDepth": 2,
+        "maxChildrenPerAgent": 5,
+        "archiveAfterMinutes": 120,
+        "runTimeoutSeconds": 900
+      },
+      "memorySearch": {
+        "provider": "openai",
+        "model": "openai/text-embedding-3-small",
+        "remote": {
+          "baseUrl": "https://openrouter.ai/api/v1/",
+          "apiKey": "${OPENROUTER_API_KEY}"
+        }
+      },
+      "sandbox": {
+        "mode": "off"
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "subagents": {
+          "allowAgents": [
+            "scout",
+            "forge",
+            "maker",
+            "scribe"
+          ]
+        },
+        "tools": {
+          "profile": "full"
+        }
+      },
+      {
+        "id": "scout",
+        "name": "Scout",
+        "workspace": "/home/node/.openclaw/workspaces/scout",
+        "agentDir": "/home/node/.openclaw/agents/scout/agent",
+        "model": "openrouter/qwen/qwen3-next-80b-a3b-instruct:free",
+        "tools": {
+          "allow": [
+            "group:web",
+            "group:fs",
+            "group:runtime",
+            "browser",
+            "group:memory"
+          ],
+          "deny": [
+            "gateway",
+            "cron",
+            "group:messaging"
+          ]
+        }
+      },
+      {
+        "id": "forge",
+        "name": "Forge",
+        "workspace": "/home/node/.openclaw/workspaces/forge",
+        "agentDir": "/home/node/.openclaw/agents/forge/agent",
+        "model": "openrouter/qwen/qwen3-coder:free",
+        "tools": {
+          "allow": [
+            "group:runtime",
+            "group:fs",
+            "browser",
+            "process",
+            "group:web",
+            "group:memory"
+          ],
+          "deny": [
+            "gateway",
+            "cron",
+            "group:messaging"
+          ]
+        }
+      },
+      {
+        "id": "maker",
+        "name": "Maker",
+        "workspace": "/home/node/.openclaw/workspaces/maker",
+        "agentDir": "/home/node/.openclaw/agents/maker/agent",
+        "model": "openrouter/qwen/qwen3-next-80b-a3b-instruct:free",
+        "tools": {
+          "allow": [
+            "group:runtime",
+            "group:fs",
+            "group:web",
+            "gateway",
+            "cron",
+            "group:memory"
+          ],
+          "deny": [
+            "group:messaging",
+            "browser"
+          ]
+        }
+      },
+      {
+        "id": "scribe",
+        "name": "Scribe",
+        "workspace": "/home/node/.openclaw/workspaces/scribe",
+        "agentDir": "/home/node/.openclaw/agents/scribe/agent",
+        "model": "openrouter/meta-llama/llama-3.3-70b-instruct:free",
+        "tools": {
+          "allow": [
+            "group:fs",
+            "group:web",
+            "group:messaging",
+            "group:memory"
+          ],
+          "deny": [
+            "group:runtime",
+            "gateway",
+            "cron",
+            "browser"
+          ]
+        }
+      }
+    ]
+  },
+  "tools": {
+    "alsoAllow": [
+      "lobster",
+      "llm-task"
+    ],
+    "web": {
+      "search": {
+        "enabled": true,
+        "provider": "duckduckgo"
+      }
+    },
+    "agentToAgent": {
+      "enabled": true,
+      "allow": [
+        "main",
+        "scout",
+        "forge",
+        "maker",
+        "scribe"
+      ]
+    },
+    "deny": [
+      "group:web",
+      "browser"
+    ]
+  },
+  "bindings": [],
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "hooks": {
+    "enabled": true,
+    "path": "/hooks",
+    "token": "${OPENCLAW_HOOKS_TOKEN}",
+    "defaultSessionKey": "hook:ingress",
+    "allowRequestSessionKey": false,
+    "allowedSessionKeyPrefixes": [
+      "hook:"
+    ],
+    "allowedAgentIds": [
+      "hooks",
+      "main"
+    ]
+  },
+  "channels": {
+    "telegram": {
+      "enabled": false,
+      "dmPolicy": "pairing",
+      "groupPolicy": "allowlist",
+      "accounts": {
+        "default": {
+          "dmPolicy": "pairing",
+          "botToken": "${TELEGRAM_BOT_TOKEN}",
+          "groupPolicy": "allowlist",
+          "streaming": {
+            "mode": "partial"
+          }
+        }
+      },
+      "streaming": {
+        "mode": "partial"
+      }
+    }
+  },
+  "gateway": {
+    "auth": {
+      "mode": "token",
+      "token": "${OPENCLAW_GATEWAY_TOKEN}"
+    },
+    "controlUi": {
+      "allowedOrigins": [
+        "http://localhost:18789",
+        "http://127.0.0.1:18789"
+      ]
+    },
+    "trustedProxies": []
+  },
+  "skills": {
+    "entries": {
+      "1password": {
+        "enabled": false
+      },
+      "apple-notes": {
+        "enabled": false
+      },
+      "apple-reminders": {
+        "enabled": false
+      },
+      "bear-notes": {
+        "enabled": false
+      },
+      "blogwatcher": {
+        "enabled": false
+      },
+      "blucli": {
+        "enabled": false
+      },
+      "bluebubbles": {
+        "enabled": false
+      },
+      "camsnap": {
+        "enabled": false
+      },
+      "clawhub": {
+        "enabled": true
+      },
+      "coding-agent": {
+        "enabled": false
+      },
+      "discord": {
+        "enabled": false
+      },
+      "eightctl": {
+        "enabled": false
+      },
+      "gemini": {
+        "enabled": false
+      },
+      "gh-issues": {
+        "enabled": true
+      },
+      "gifgrep": {
+        "enabled": false
+      },
+      "github": {
+        "enabled": true
+      },
+      "gog": {
+        "enabled": false
+      },
+      "goplaces": {
+        "enabled": false
+      },
+      "himalaya": {
+        "enabled": false
+      },
+      "imsg": {
+        "enabled": false
+      },
+      "mcporter": {
+        "enabled": false
+      },
+      "model-usage": {
+        "enabled": false
+      },
+      "nano-pdf": {
+        "enabled": false
+      },
+      "notion": {
+        "enabled": false
+      },
+      "obsidian": {
+        "enabled": false
+      },
+      "openai-whisper": {
+        "enabled": false
+      },
+      "openai-whisper-api": {
+        "enabled": false
+      },
+      "openhue": {
+        "enabled": false
+      },
+      "oracle": {
+        "enabled": false
+      },
+      "ordercli": {
+        "enabled": false
+      },
+      "peekaboo": {
+        "enabled": false
+      },
+      "sag": {
+        "enabled": false
+      },
+      "session-logs": {
+        "enabled": true
+      },
+      "sherpa-onnx-tts": {
+        "enabled": false
+      },
+      "slack": {
+        "enabled": false
+      },
+      "songsee": {
+        "enabled": false
+      },
+      "sonoscli": {
+        "enabled": false
+      },
+      "spotify-player": {
+        "enabled": false
+      },
+      "summarize": {
+        "enabled": true
+      },
+      "things-mac": {
+        "enabled": false
+      },
+      "tmux": {
+        "enabled": true
+      },
+      "trello": {
+        "enabled": false
+      },
+      "video-frames": {
+        "enabled": true
+      },
+      "voice-call": {
+        "enabled": false
+      },
+      "wacli": {
+        "enabled": false
+      },
+      "xurl": {
+        "enabled": false
+      }
+    }
+  },
+  "plugins": {
+    "entries": {
+      "qwen-portal-auth": {
+        "enabled": false
+      },
+      "llm-task": {
+        "enabled": true
+      },
+      "browser": {
+        "enabled": true
+      },
+      "stepfun": {
+        "enabled": true
+      },
+      "openrouter": {
+        "enabled": true
+      },
+      "nvidia": {
+        "enabled": true
+      },
+      "qwen": {
+        "enabled": true
+      },
+      "duckduckgo": {
+        "enabled": true
+      }
+    }
+  }
+}
